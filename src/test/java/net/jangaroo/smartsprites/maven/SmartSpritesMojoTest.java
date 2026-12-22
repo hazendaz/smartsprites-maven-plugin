@@ -30,6 +30,12 @@ import org.junit.jupiter.api.io.TempDir;
 class SmartSpritesMojoTest {
 
     /**
+     * Instantiates a new smart sprites mojo test.
+     */
+    SmartSpritesMojoTest() {
+    }
+
+    /**
      * When {@code skip=true} the mojo must return without executing any processing.
      *
      * @param mojo

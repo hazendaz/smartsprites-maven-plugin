@@ -30,6 +30,12 @@ import org.w3c.dom.Node;
 public class HelpMojoTest {
 
     /**
+     * Instantiates a new help mojo test.
+     */
+    public HelpMojoTest() {
+    }
+
+    /**
      * Test execute with default parameters.
      */
     @Test

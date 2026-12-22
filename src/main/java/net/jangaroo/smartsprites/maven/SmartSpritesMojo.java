@@ -158,6 +158,12 @@ public class SmartSpritesMojo extends AbstractMojo {
     @Parameter(defaultValue = "false", alias = "skip", property = "skip")
     private boolean skip;
 
+    /**
+     * Instantiates a new smart sprites mojo.
+     */
+    public SmartSpritesMojo() {
+    }
+
     @Override
     public void execute() throws MojoExecutionException, MojoFailureException {
         // Check if plugin run should be skipped
