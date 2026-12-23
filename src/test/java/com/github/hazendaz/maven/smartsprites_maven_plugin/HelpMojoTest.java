@@ -62,6 +62,37 @@ public class HelpMojoTest {
     }
 
     /**
+     * Test detailed help rendering for the help goal and invalid formatting values.
+     *
+     * @throws ReflectiveOperationException
+     *             the reflective operation exception
+     */
+    @Test
+    void testExecuteWithDetailedHelpGoalAndInvalidFormatting() throws ReflectiveOperationException {
+        HelpMojo mojo = new HelpMojo();
+        setField(mojo, "detail", true);
+        setField(mojo, "goal", "help");
+        setField(mojo, "lineLength", 0);
+        setField(mojo, "indentSize", 0);
+
+        assertDoesNotThrow(mojo::execute);
+    }
+
+    /**
+     * Test that an unknown goal is safely filtered from the help output.
+     *
+     * @throws ReflectiveOperationException
+     *             the reflective operation exception
+     */
+    @Test
+    void testExecuteWithUnknownGoal() throws ReflectiveOperationException {
+        HelpMojo mojo = new HelpMojo();
+        setField(mojo, "goal", "unknown-goal");
+
+        assertDoesNotThrow(mojo::execute);
+    }
+
+    /**
      * Test get single child throws for missing and multiple.
      *
      * @throws Exception
