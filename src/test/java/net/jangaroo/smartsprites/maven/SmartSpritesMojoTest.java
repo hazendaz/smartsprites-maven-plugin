@@ -141,6 +141,45 @@ class SmartSpritesMojoTest {
     }
 
     /**
+     * cssFilesMode requires a configured list, even when no CSS files are selected.
+     *
+     * @param mojo
+     *            the mojo
+     *
+     * @throws IllegalAccessException
+     *             the illegal access exception
+     */
+    @Test
+    @InjectMojo(goal = "smartsprites")
+    @MojoParameter(name = "workingMode", value = "cssFilesMode")
+    void testCssFilesModeWithNullFilesThrowsException(SmartSpritesMojo mojo) throws IllegalAccessException {
+        MojoExtension.setVariableValueToObject(mojo, "cssFiles", null);
+        assertThrows(MojoExecutionException.class, mojo::execute);
+    }
+
+    /**
+     * cssFilesWithOutputDirMode requires both root and output paths.
+     *
+     * @param mojo
+     *            the mojo
+     * @param tempDir
+     *            the temporary directory
+     *
+     * @throws IllegalAccessException
+     *             the illegal access exception
+     */
+    @Test
+    @InjectMojo(goal = "smartsprites")
+    void testCssFilesWithOutputDirModeWithoutOutputPathThrowsException(SmartSpritesMojo mojo, @TempDir Path tempDir)
+            throws IllegalAccessException {
+        MojoExtension.setVariableValueToObject(mojo, "workingMode", "cssFilesWithOutputDirMode");
+        MojoExtension.setVariableValueToObject(mojo, "cssFiles", List.of());
+        MojoExtension.setVariableValueToObject(mojo, "rootDirPath", tempDir.toFile());
+        MojoExtension.setVariableValueToObject(mojo, "outputDirPath", null);
+        assertThrows(MojoExecutionException.class, mojo::execute);
+    }
+
+    /**
      * Using cssFilesMode with a missing CSS file must fail.
      *
      * @param mojo

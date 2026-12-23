@@ -206,6 +206,9 @@ public class SmartSpritesMojo extends AbstractMojo {
         // Check if we should set cssFiles to null, or if we are in a working mode
         // where we want to use cssFiles
         if (!this.workingMode.equals(SmartSpritesMojo.ROOT_DIR_MODE)) {
+            if (this.cssFiles == null) {
+                throw new MojoExecutionException("Please configure some cssFiles.");
+            }
             for (final File cssFile : this.cssFiles) {
                 if (cssFile.exists()) {
                     cssFilesTemp.add(cssFile.toString());

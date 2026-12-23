@@ -71,7 +71,7 @@
         <checkstyle.config>checkstyle-4space.xml</checkstyle.config>
 
         <!-- Jacoco minimum code coverage -->
-        <jacoco.minimum.coverage>0.65</jacoco.minimum.coverage>
+        <jacoco.minimum.coverage>0.67</jacoco.minimum.coverage>
 
         <!-- Dependencies -->
         <checker-qual.version>4.5.0</checker-qual.version>
